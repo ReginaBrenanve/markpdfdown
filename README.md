@@ -289,3 +289,37 @@ This project is licensed under the Apache License 2.0. See the LICENSE file for 
 [Pulls]: https://img.shields.io/docker/pulls/jorbenzhu/markpdfdown.svg?style=flat&label=pulls&logo=docker
 [Tag]: https://img.shields.io/github/release/markpdfdown/markpdfdown.svg
 [License]: https://img.shields.io/github/license/markpdfdown/markpdfdown
+
+
+## Email
+
+markpdfdown sends email via SMTP or Amazon SES.
+
+### Configure SMTP
+```yaml
+repo:
+  mail:
+    provider: smtp
+    host: smtp.gmail.com
+    port: 587
+    username: noreply@example.com
+    password: ${SMTP_PASSWORD}
+    tls: true
+    from: "markpdfdown <noreply@example.com>"
+```
+
+### Send email
+```java
+@Autowired private MailService mail;
+
+mail.send(Email.builder()
+    .to("user@example.com")
+    .subject("Welcome to markpdfdown!")
+    .template("welcome")
+    .model(Map.of("name", "John", "link", verifyUrl))
+    .build());
+```
+
+### Templates
+Thymeleaf templates in `src/main/resources/templates/email/`.
+Built-in templates: `welcome`, `reset-password`, `invite`, `weekly-digest`.
